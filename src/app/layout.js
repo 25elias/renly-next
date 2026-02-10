@@ -1,32 +1,32 @@
-import { Inter } from "next/font/google";
+import { Inter, Roboto_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/footer/Footer";
 
-const geistSans = Inter({
-  variable: "--font-inter-sans",
+const inter = Inter({
+  subsets: ["latin"],
+  display: 'swap',
+});
+
+const robotoMono = Roboto_Mono({
   subsets: ["latin"],
 });
 
-// const geistMono = Inter_Mono({
-// //   variable: "--font-geist-mono",
-// //   subsets: ["latin"],
-// // });
-
 export const metadata = {
-  title: "Renly.",
-  description: "Your #1 Renting Service Platform.",
+  title: "furniture",
+  description: "Your #1 luxury furniture choices.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} antialiased`}
+        className={`${inter.className} antialiased`}
       > 
       
         <Header />
         {children}
+        {/* <Footer /> */}
       </body>
     </html>
   );

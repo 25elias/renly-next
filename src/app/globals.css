@@ -1,5 +1,21 @@
 @import "tailwindcss";
 
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap'); */
+@layer utilities {
+.scrollbar-hover {--scrollbar-thumb: transparent;
+scrollbar-width: thin;
+scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+.scrollbar-hover::-webkit-scrollbar {
+width: 8px;
+}
+.scrollbar-hover::-webkit-scrollbar-thumb {
+background-color: var(--scrollbar-thumb);
+border-radius: 20px;
+}
+.scrollbar-hover:hover {--scrollbar-thumb: #cbd5e1; /* This is slate-300 */
+}
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -30,8 +46,13 @@ img, Image {
   object-position: center;
 }
 
-h2 {@apply text-4xl font-medium text-gray-700 py-4 };
-h3 {@apply text-lg font-semibold text-gray-700 };
+h1 {@apply text-2xl sm:text-4xl font-bold tracking-wide leading-9 sm:leading-11 text-wrap capitalize p-0};
+h2 {@apply text-xl sm:text-3xl font-bold tracking-wide p-0};
+h3 {@apply text-xl sm:text-2xl font-bold tracking-wider p-0};
+
+
+.body-text{@apply text-xs sm:text-sm text-black/60 font-bold text-wrap tracking-wider }
+.body-text_sm{@apply text-xs text-black/40 font-semibold text-wrap tracking-wider }
 
 
 .text-gray{
@@ -47,24 +68,26 @@ h3 {@apply text-lg font-semibold text-gray-700 };
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, auto));
     /* justify-content:  left; */
-    gap: 8px;
+    gap: 16px;
     row-gap: 16px;
 };
 
 
-.btn-cta {@apply text-xs tracking-wide bg-cyan-500 text-slate-100 font-medium px-3 py-2 rounded-md };
+
+.btn-cta {@apply inline-flex items-center gap-2 w-max py-2 px-5 bg-green-900 text-sm text-white font-semibold tracking-wider rounded-full capitalize };
+.btn-cta_secondary {@apply inline-flex items-center gap-2 w-max py-2 px-5 bg-yellow-400 text-sm text-black font-semibold tracking-wider rounded-full capitalize };
 
 .description, .content {
   @apply text-sm text-gray-500 tracking-wide
 }
 .contact-form_input {
-  @apply flex-grow w-full text-sm text-gray-800 font-[300] py-2 
+  @apply grow w-full text-sm text-gray-800 font-medium py-2 
   px-6 mb-3 transition duration-200 bg-white rounded-lg shadow-sm
   border border-gray-300 aspect-auto  focus:border-purple-500 
   focus:outline-none
 }
 .contact-form_input_btn {
-  @apply flex-grow w-full text-sm text-white font-[300] py-2 
+  @apply grow w-full text-sm text-white font-medium py-2 
   px-6 mb-3 transition duration-200 bg-slate-400 rounded-lg shadow-sm
   border border-gray-300 aspect-auto  focus:border-purple-500 
   focus:outline-none
@@ -78,3 +101,35 @@ h3 {@apply text-lg font-semibold text-gray-700 };
   left: 50%;
   transform: translate(-50%, -50%);
 }
+
+.icon_modal {
+    position: absolute;
+    left: 0;
+    bottom: -100%;
+    width: 100%;
+    height: 100%;
+    /* background: linear-gradient(
+        180deg,
+        hsla(125, 93%, 27%, 0),
+        hsla(120, 40%, 120%, 0) 
+    ); */
+    backdrop-filter: blur(4px);
+    --webkit-backdrop-filter: blur(4px); /* This is for safari browser */
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: bottom 0.4s;
+}
+.icon_card:hover .icon_modal {
+    bottom: 0;
+}
+
+.post_footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, auto));
+    /* justify-content:  left; */
+    gap: 8px;
+    row-gap: 16px;
+};

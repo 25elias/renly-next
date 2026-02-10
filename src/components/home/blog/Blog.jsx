@@ -5,20 +5,22 @@ import Link from "next/link";
 export default function Blog({blog, idx}) {
     return(
             <div key={idx} className="">
-                <div className=" rounded-md">
+                <div className=" rounded-xl overflow-hidden">
                     <Image 
                     width={250}
                     height={200}
-                    className="w-[250px] min-h-[200px] max-h-[200px] rounded-md overflow-hidden" 
+                    className="h-50 max-h-50 rounded-xl overflow-hidden" 
                     src={blog.image} 
                     alt={blog.title} />                            
                 </div>
-                <div className="w-full pr-4">
-                    <Link href={blog.path} className="flex items-center pt-2">
+                <div className="w-full pr-4 mt-2">
+                    <span className="flex items-center pt-2 text-md text-black font-semibold tracking-wider">
                         {blog.title}
+                    </span>
+                    <p className="my-1 leading-5 body-text_sm">{blog.content}</p>
+                    <Link href={blog.path} className="text-sm sm:text-xs text-green-950/90 font-semibold capitalize tracking-wider underline underline-offset-4 mt-1 py-1">
+                        Read more
                     </Link>
-                    <p className="text-xs truncate-1 tracking-wide pt-1">{blog.content}</p>
-                    <p className="text-xs text-slate-400 pt-2 tracking-wide">Pulished on {blog.published_date}</p>
                 </div>
             </div>
     )

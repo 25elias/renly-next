@@ -1,35 +1,33 @@
 import Link from "next/link";
 import { FaStar } from "react-icons/fa6";
 import { FaRegHeart } from "react-icons/fa6";
+import { IoExpandOutline, IoStorefrontOutline } from "react-icons/io5";
 
 
-export default function Course({house}) {
-    return(
-            <div className="flex">
-                <div className="bg-gray-100 py-2">
-                    <div className="relative w-[280px] max-h-[200px] rounded-md">
-                        <div className="absolute top-4 right-4 text-xs text-white py-1 rounded px-3 bg-gray-400">verified</div>
-                        <div className="w-[280px] h-[220px]">
-                            <img className="w-full h-full rounded-md overflow-hidden" src={house.image} alt={house.title} />
-                        </div>
-                        <div className="absolute bottom-[-4] left-4 right-4 flex items-center justify-between">
-                            <div className="w-10 h-10" >
-                                <img src="/girl_db3.jpg" alt="Owner"
-                                className="w-full h-full rounded-full cover border-2  border-white" />
-                            </div>
-                            <FaRegHeart className="w-5 h-5 text-gray-200" />
-                        </div>
+export default function Course({ house }) {
+    return (
+            <div className="w-full sm:max-w-120 h-full p-2 flex flex-col sm:flex-row gap-4 sm:gap-2 rounded-xl border border-gray-200">
+                <div className="bg-gray-100 rounded-xl relative px-4">
+                    <div className="absolute top-2 left-2 text-xs text-white font-semibold py-1 rounded-full px-3 bg-green-700">10% off</div>
+                    
+                    <div className=" w-50 min-h-50 max-h-50 rounded-xl overflow-hidden">
+                        <img className="w-full h-full bg-gray-100 rounded-xl overflow-hidden object-center" src={house.image} alt={house.title} />
                     </div>
-                    <div className="mt-4 py-2">
-                        <Link href={house.path} className="flex items-center justify-between pt-2">
-                            <h4 className="hover:underline">{house.title}</h4>
-                            <span className="flex gap-2 items-center"><FaStar className="w-4 h-4" /> 5.00</span>
-                        </Link>
-                        <p className="text-sm tracking-wide pt-1">{house.title}</p>
-                        <p className="text-sm tracking-wide py-2">{house.credit}</p>
-                        <p className="text-sm text-slate-500 tracking-wide">&euro; 600</p>
+
+                    <div className="absolute top-2 right-2 space-y-2">
+                        <FaRegHeart className="w-7 h-7 text-green-800 bg-white p-1 rounded-full shadow-sm" />
+                        <IoExpandOutline className="w-7 h-7 text-green-800 bg-white p-1 rounded-full shadow-sm" />
+                        <IoStorefrontOutline className="w-7 h-7 text-green-800 bg-white p-1 rounded-full shadow-sm" />
                     </div>
                 </div>
+                <div className="w-full sm:w-50 flex flex-col gap-2 py-2 bg-white">
+                    <Link href={house.path} className="flex items-center justify-between pt-2">
+                        <h4 className="hover:underline font-bold tracking-wider">{house.title}</h4>
+                    </Link>
+                    <span className="body-text flex gap-2 items-center">5.00<FaStar className="w-4 h-4 text-yellow-300" /></span>
+                    <p className="body-text_sm line-clamp-3 py-2 text-wrap">{house.content}</p>
+                    <p className="body-text">$60.00</p>
+                </div>
             </div>
-    )
-}
+    );
+};

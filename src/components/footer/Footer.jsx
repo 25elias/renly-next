@@ -2,6 +2,7 @@
 import About from "./About";
 import Contact from "./Contact";
 import Listings from "./Listings";
+import TopNavs from "./TopNavs";
 
 
 
@@ -9,17 +10,14 @@ const Footer = () => {
 
   return (
     <footer className="relative">
-      <div className="w-full h-full bg-gray-200 py-12">
+      <div className=" py-12 w-full h-full bg-green-700 text-white">
         {/* Footer */}
-          <div className="w-full h-full wrapper space-y-4 flex justify-between flex-col sm:flex-row  gap-4 text-gray-900">
-            <div className="max-w-[300px]">
+          <div className="wrapper space-y-4 flex flex-col sm:flex-row sm:items-center gap-8">
+            <div className="sm:w-1/2">
               <About />
             </div>
-            <div className="w-[300px]">
-              <Contact />
-            </div>
-            <div className="w-[150px]">
-              <Listings />
+            <div className="w-full">
+              <TopNavs />
             </div>
           </div>
       </div>

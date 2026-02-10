@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { FaBars, FaPlus, FaXmark } from "react-icons/fa6";
+import { FaBars, FaRegHeart, FaRegUser, FaStore, FaXmark } from "react-icons/fa6";
 import navItems from "./navItems";
+import { MdAir, MdSearch } from "react-icons/md";
 
 
 const Header = () => {
@@ -38,44 +39,51 @@ const Header = () => {
     );
   };
   
+  
   // Navigations for wider screens
   return (
-    <header className="">
-      <div className="w-full bg-white">
+    <header className="w-full bg-white">
+      <div className="wrapper">
         {/* navbar */}
-          <div className="flex items-center justify-between max-w-7xl mx-auto px-8  text-white">
-            <Link href="/" className="text-sm text-gray-900 uppercase font-bold">Renly <br /> Rentals</Link>
+          <div className="flex items-center justify-between  py-2 text-white">
+            <Link href="/" className="text-md text-black tracking-wider font-semibold flex items-center gap-2"><MdAir className="w-8 h-8 text-gray-100  p-1 bg-green-700  rounded-full flex items-center justify-center" />Furniture</Link>
             <div className="flex items-center py-2">
               <ul 
-              className="hidden sm:flex gap-4 lg:gap-8 pr-4">
+              className="hidden sm:flex gap-3 lg:gap-8 pr-4">
                 {navItems.map(({ title, path }) => {
                   return (
                     <li key={path}
                     >
                       <Link href={path}
-                      className="text-sm text-gray-600 font-[500] ">{title}</Link>
+                      className="text-sm text-black font-medium ">{title}</Link>
                     </li>
                   );
                 })}
               </ul>
-              <button onClick={toggleMenu} className="flex flex-1 sm:hidden mr-2 cursor-pointer hover:text-green-400">
+              
+              <div className="hidden md:flex items-center gap-4  md:ml-8">
+                  <Link href='/user/signup' className=" text-xs text-gray-900 md:flex items-center gap-1">
+                    <MdSearch className='w-6 h-6 text-green-700/90' />
+                  </Link>
+                  <Link href='/user/signup' className="hidden text-xs text-gray-900 md:flex items-center gap-1">
+                    <FaRegHeart className='w-6 h-6 text-green-700/90' />
+                  </Link>
+                  <Link href='/user/signup' className="hidden text-xs text-gray-900 md:flex items-center gap-1">
+                    <FaStore className='w-6 h-6 text-green-700/90' />
+                  </Link>
+                  <Link href='/user/signup' className="hidden text-xs text-gray-900 md:flex items-center gap-1">
+                    <FaRegUser className='w-6 h-6 text-green-700/90' />
+                  </Link>
+              </div>
+
+              <button onClick={toggleMenu} className="sm:hidden mr-2">
                 {!isMenuOpen ? (
                   <FaBars className="w-5 h-5 text-gray-900" />
                 ) : (
                   <FaXmark className="w-5 h-5 text-gray-900" />
                 )}
               </button>
-                <div className="flex items-center gap-2">
-                  <div >
-                    <Link href='/user/signup' className="hidden text-xs text-gray-900 md:flex items-center gap-1">
-                      <FaPlus className='w-3 h-3 text-cyan-600' />
-                      Signup
-                    </Link>
-                  </div>
-                  <Link className="hidden md:block btn-cta" href="/addlist">
-                    Submit Property
-                  </Link>
-                </div>
+
             </div>
           </div>
           <MobileMenu />
