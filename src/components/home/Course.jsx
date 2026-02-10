@@ -21,12 +21,15 @@ export default function Course({ house }) {
                     </div>
                 </div>
                 <div className="w-full sm:w-50 flex flex-col gap-2 py-2 bg-white">
+                    <span className="body-text flex gap-2 items-center">5.00<FaStar className="w-4 h-4 text-yellow-300" /></span>
+                    
                     <Link href={house.path} className="flex items-center justify-between pt-2">
                         <h4 className="hover:underline font-bold tracking-wider">{house.title}</h4>
                     </Link>
-                    <span className="body-text flex gap-2 items-center">5.00<FaStar className="w-4 h-4 text-yellow-300" /></span>
-                    <p className="body-text_sm line-clamp-3 py-2 text-wrap">{house.content}</p>
-                    <p className="body-text">$60.00</p>
+                    <span>
+                        <p className="body-text_sm line-clamp-3 py-2 text-wrap">{house.price}</p>
+                        <p className="body-text">$60.00</p>
+                    </span>
                 </div>
             </div>
     );
